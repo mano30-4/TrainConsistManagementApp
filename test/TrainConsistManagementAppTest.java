@@ -1,27 +1,33 @@
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 import java.util.*;
+import java.util.stream.Collectors;
 
 class TrainConsistManagementAppTest {
 
     @Test
-    void testSafeTrain() {
+    void testLoopVsStreamResult() {
 
-        List<GoodsBogie> bogies = Arrays.asList(
-                new GoodsBogie("Cylindrical", "Petroleum"),
-                new GoodsBogie("Box", "Coal")
+        List<Bogie> bogies = Arrays.asList(
+                new Bogie("A", 40),
+                new Bogie("B", 70),
+                new Bogie("C", 80)
         );
 
-        assertTrue(TrainConsistManagementApp.isTrainSafe(bogies));
-    }
+        // Loop result
+        List<Bogie> loopResult = new ArrayList<>();
+        for (Bogie b : bogies) {
+            if (b.capacity > 50) {
+                loopResult.add(b);
+            }
+        }
 
-    @Test
-    void testUnsafeTrain() {
+        // Stream result
+        List<Bogie> streamResult = bogies.stream()
+                .filter(b -> b.capacity > 50)
+                .collect(Collectors.toList());
 
-        List<GoodsBogie> bogies = Arrays.asList(
-                new GoodsBogie("Cylindrical", "Coal") // ❌ invalid
-        );
-
-        assertFalse(TrainConsistManagementApp.isTrainSafe(bogies));
+        // Compare sizes
+        assertEquals(loopResult.size(), streamResult.size());
     }
 }
