@@ -1,34 +1,38 @@
 import java.util.*;
+import java.util.function.Predicate;
 
-class Bogie {
-    String name;
-    int capacity;
+class GoodsBogie {
+    String type;   // Cylindrical / Box
+    String cargo;  // Petroleum / Coal
 
-    Bogie(String name, int capacity) {
-        this.name = name;
-        this.capacity = capacity;
+    GoodsBogie(String type, String cargo) {
+        this.type = type;
+        this.cargo = cargo;
     }
 }
 
 public class TrainConsistManagementApp {
 
-    // UC10 Method
-    public static int totalCapacity(List<Bogie> bogies) {
-        return bogies.stream()
-                .map(b -> b.capacity)
-                .reduce(0, Integer::sum);
+    // UC12 Method
+    public static boolean isTrainSafe(List<GoodsBogie> bogies) {
+
+        // Rule: Cylindrical → only Petroleum allowed
+        Predicate<GoodsBogie> safetyRule = b ->
+                !b.type.equals("Cylindrical") || b.cargo.equals("Petroleum");
+
+        return bogies.stream().allMatch(safetyRule);
     }
 
     public static void main(String[] args) {
 
-        List<Bogie> bogies = Arrays.asList(
-                new Bogie("AC", 50),
-                new Bogie("Sleeper", 70),
-                new Bogie("General", 40)
+        List<GoodsBogie> bogies = Arrays.asList(
+                new GoodsBogie("Cylindrical", "Petroleum"),
+                new GoodsBogie("Box", "Coal"),
+                new GoodsBogie("Cylindrical", "Petroleum")
         );
 
-        int total = totalCapacity(bogies);
+        boolean result = isTrainSafe(bogies);
 
-        System.out.println("Total Seating Capacity: " + total);
+        System.out.println("Train Safety Status: " + result);
     }
 }

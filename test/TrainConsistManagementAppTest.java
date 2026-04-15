@@ -1,17 +1,27 @@
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
+import java.util.*;
 
 class TrainConsistManagementAppTest {
 
     @Test
-    void testValidInputs() {
-        assertTrue(TrainConsistManagementApp.validateTrainId("TRN-1234"));
-        assertTrue(TrainConsistManagementApp.validateCargoCode("PET-AB"));
+    void testSafeTrain() {
+
+        List<GoodsBogie> bogies = Arrays.asList(
+                new GoodsBogie("Cylindrical", "Petroleum"),
+                new GoodsBogie("Box", "Coal")
+        );
+
+        assertTrue(TrainConsistManagementApp.isTrainSafe(bogies));
     }
 
     @Test
-    void testInvalidInputs() {
-        assertFalse(TrainConsistManagementApp.validateTrainId("TRN-12"));
-        assertFalse(TrainConsistManagementApp.validateCargoCode("PET-abc"));
+    void testUnsafeTrain() {
+
+        List<GoodsBogie> bogies = Arrays.asList(
+                new GoodsBogie("Cylindrical", "Coal") // ❌ invalid
+        );
+
+        assertFalse(TrainConsistManagementApp.isTrainSafe(bogies));
     }
 }
